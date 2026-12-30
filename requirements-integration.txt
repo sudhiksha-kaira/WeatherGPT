@@ -1,0 +1,23 @@
+# Existing WeatherGPT application
+streamlit
+requests
+python-dotenv
+groq
+gTTS
+rapidfuzz
+streamlit-geolocation
+
+# ML prediction runtime
+numpy
+pandas
+scikit-learn
+joblib
+
+# Analytics dashboard
+matplotlib
+seaborn
+plotly
+openpyxl
+
+# New ML location service dependency
+tomlkit

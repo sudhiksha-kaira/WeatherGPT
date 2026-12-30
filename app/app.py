@@ -57,7 +57,7 @@ groq_client = Groq(
 
 st.set_page_config(
     page_title="WeatherGPT - AI Weather Assistant",
-    page_icon="🌦️",
+    page_icon="Weather",
     layout="wide"
 )
 st.header("WeatherGPT - AI Weather Assistant")
@@ -445,7 +445,7 @@ st.markdown(
     }
 
     .hero::after {
-        content: "✦";
+        content: "ÃƒÂ¢Ã…â€œÃ‚Â¦";
         position: absolute;
         right: 7%;
         top: 9%;
@@ -767,7 +767,7 @@ st.markdown(
     }
 
     .hero::after {
-        content:"☁️";
+        content:"ÃƒÂ¢Ã‹Å“Ã‚ÂÃƒÂ¯Ã‚Â¸Ã‚Â";
         position:absolute;
         right:5%;
         top:8%;
@@ -966,6 +966,92 @@ st.markdown(
     [data-testid="stRadio"] div[role="radiogroup"] label { background:rgba(255,255,255,.13); padding:8px 14px; border-radius:14px; border:1px solid rgba(255,255,255,.18); }
     [data-testid="stAlert"] { border-radius:16px; backdrop-filter:blur(10px); }
     .footer { text-align:center; color:rgba(255,255,255,.55); padding:35px 0 10px; font-size:12px; }
+
+    /* LOCATION MODE PANEL */
+    .st-key-location_mode_panel {
+        margin: 12px 0 16px;
+        padding: 14px 18px;
+        border-radius: 18px;
+        background: rgba(7, 29, 68, .58);
+        border: 1px solid rgba(255,255,255,.22);
+        box-shadow: 0 8px 24px rgba(0,0,0,.16);
+    }
+
+    .st-key-location_mode_panel [role="radiogroup"] {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .st-key-location_mode_panel [role="radiogroup"] label {
+        padding: 10px 18px;
+        border-radius: 13px;
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.25);
+        color: #ffffff !important;
+        font-weight: 700;
+    }
+
+    .st-key-location_mode_panel [role="radiogroup"] label:has(input:checked) {
+        background: linear-gradient(135deg, #8be8ff, #39bfff);
+        border-color: #d7f7ff;
+        color: #08264b !important;
+    }
+    /* SEARCH LOCATION PANEL */
+    .st-key-search_location_panel {
+        margin: 12px 0 22px;
+        padding: 18px 20px;
+        border-radius: 20px;
+        background: rgba(7, 29, 68, .65);
+        border: 1px solid rgba(255,255,255,.23);
+        box-shadow: 0 10px 28px rgba(0,0,0,.18);
+    }
+
+    .st-key-search_location_panel [data-testid="stTextInput"] input {
+        min-height: 48px;
+        border-radius: 14px !important;
+    }
+
+    .st-key-search_location_panel button {
+        min-height: 48px;
+    }
+    /* TOP NAVIGATION - copied from Weather-GPT-ML */
+    .st-key-top_navigation {
+        margin: 24px 0 16px;
+        padding: 12px 16px;
+        border-radius: 20px;
+        background: rgba(7, 29, 68, .72);
+        border: 1px solid rgba(255,255,255,.25);
+        box-shadow: 0 12px 30px rgba(0,0,0,.20);
+    }
+
+    .st-key-top_navigation [role="radiogroup"] {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    .st-key-top_navigation [role="radiogroup"] label {
+        background: rgba(255,255,255,.12);
+        border: 1px solid rgba(255,255,255,.25);
+        border-radius: 14px;
+        padding: 10px 18px;
+        color: #ffffff !important;
+        font-weight: 800;
+    }
+
+    .st-key-top_navigation [role="radiogroup"] label:has(input:checked) {
+        background: linear-gradient(135deg, #8be8ff, #39bfff);
+        border-color: #d7f7ff;
+        color: #08264b !important;
+    }
+
+    .st-key-top_navigation [role="radiogroup"] label:has(input:checked) * {
+        color: #08264b !important;
+    }
+
     
     .section-heading {
         font-size: 21px;
@@ -1126,6 +1212,14 @@ st.markdown(
         .forecast-card { min-height: 165px !important; }
         .forecast-temp { font-size: 20px !important; }
     }
+
+/* Hide sidebar navigation */
+section[data-testid="stSidebar"],
+[data-testid="stSidebarCollapsedControl"] {
+    display: none !important;
+    visibility: hidden !important;
+}
+
 </style>
     """,
     unsafe_allow_html=True
@@ -1135,19 +1229,19 @@ def get_weather_icon(condition):
     condition = condition.lower()
 
     if "thunderstorm" in condition:
-        return "⛈️"
+        return chr(0x26C8) + chr(0xFE0F)
     elif "rain" in condition or "drizzle" in condition:
-        return "🌧️"
+        return chr(0x1F327) + chr(0xFE0F)
     elif "snow" in condition:
-        return "❄️"
+        return chr(0x2744) + chr(0xFE0F)
     elif "clear" in condition:
-        return "☀️"
+        return chr(0x2600) + chr(0xFE0F)
     elif "cloud" in condition:
-        return "☁️"
+        return chr(0x2601) + chr(0xFE0F)
     elif "mist" in condition or "fog" in condition or "haze" in condition:
-        return "🌫️"
+        return chr(0x1F32B) + chr(0xFE0F)
     else:
-        return "🌤️"
+        return chr(0x1F324) + chr(0xFE0F)
 
 # ============================================================
 # LANGUAGE LIST
@@ -1402,7 +1496,7 @@ st.markdown(
 st.sidebar.markdown(
     """
     <div style="text-align:center;padding:12px 0 22px;">
-        <div style="font-size:52px;">🌦️</div>
+        <div style="font-size:52px;">ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â¦ÃƒÂ¯Ã‚Â¸Ã‚Â</div>
         <div style="font-size:23px;font-weight:900;">WeatherGPT</div>
         <div style="font-size:10px;opacity:.60;margin-top:5px;">GLOBAL WEATHER INTELLIGENCE</div>
     </div>
@@ -1412,7 +1506,7 @@ st.sidebar.markdown(
 
 st.sidebar.radio(
     "Navigation",
-    ["🏠 Home", "📅 Forecast", "🚨 Weather Alerts", "🤖 AI Assistant", "🌍 Climate Info"],
+    ["ÃƒÂ°Ã…Â¸Ã‚ÂÃ‚Â  Home", "ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã¢â‚¬Â¦ Forecast", "ÃƒÂ°Ã…Â¸Ã…Â¡Ã‚Â¨ Weather Alerts", "ÃƒÂ°Ã…Â¸Ã‚Â¤Ã¢â‚¬â€œ AI Assistant", "ÃƒÂ°Ã…Â¸Ã…â€™Ã‚Â Climate Info"],
     label_visibility="collapsed"
 )
 
@@ -1421,7 +1515,7 @@ st.sidebar.markdown(
     <div style="margin-top:25px;padding:14px;border-radius:17px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);">
         <div style="font-size:11px;opacity:.58;">POWERED BY</div>
         <div style="font-size:13px;font-weight:800;margin-top:4px;">WeatherGPT AI</div>
-        <div style="font-size:10px;opacity:.55;margin-top:4px;">Weather • Forecast • Alerts • Climate</div>
+        <div style="font-size:10px;opacity:.55;margin-top:4px;">Weather ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Forecast ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Alerts ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ Climate</div>
     </div>
     """,
     unsafe_allow_html=True
@@ -1430,7 +1524,7 @@ st.sidebar.markdown(
 st.markdown(
     """
     <div class="brand">
-        <div class="brand-logo">🌦️</div>
+        <div class="brand-logo">ðŸŒ¦ï¸</div>
         <div>
             <div class="brand-name">Weather<span>GPT</span></div>
             <div class="brand-subtitle">Conversational AI for Weather Forecasting, Alerts, and Climate Information.</div>
@@ -1441,33 +1535,67 @@ st.markdown(
 )
 
 from datetime import datetime
+
+with st.container(key="top_navigation"):
+    page = st.radio(
+        "WeatherGPT navigation",
+        ["Overview", "Forecast", "Alerts & ML", "AI Assistant"],
+        key="weather_navigation",
+        horizontal=True,
+        label_visibility="collapsed"
+    )
+
+from src.ml.auto_refresh import ensure_fresh_predictions
+
+with st.spinner("Checking daily ML predictions..."):
+    refresh_status, refresh_message = ensure_fresh_predictions()
+
+if refresh_status == "UPDATED":
+    st.success(refresh_message)
+elif refresh_status == "RUNNING":
+    st.info("ML predictions are currently being updated. Previous results may still be displayed.")
+elif refresh_status == "FAILED":
+    st.warning("ML refresh failed. The previous prediction data has been preserved.")
+elif refresh_status == "STALE":
+    st.info("Today's refresh was already attempted. The latest available predictions will be shown.")
+from src.alerts.imd_auto_refresh import ensure_fresh_imd_data
+
+with st.spinner("Checking official IMD district warnings..."):
+    imd_refresh_status, imd_refresh_message = ensure_fresh_imd_data()
+
+if imd_refresh_status == "UPDATED":
+    st.success(imd_refresh_message)
+elif imd_refresh_status == "FAILED":
+    st.warning(imd_refresh_message)
+elif imd_refresh_status == "RUNNING":
+    st.info(imd_refresh_message)
+elif imd_refresh_status == "STALE":
+    st.info(imd_refresh_message)
 now = datetime.now().strftime("%a, %d %b %Y  |  %I:%M %p")
-st.markdown(f'<div class="time-pill">📅 {now} &nbsp; | &nbsp; 🌐 Global</div>', unsafe_allow_html=True)
+st.markdown(f'<div class="time-pill">{now}</div>', unsafe_allow_html=True)
 
-st.markdown(
-    '<div class="search-panel"><div class="search-label">🔎 Search any city, village, town, or place worldwide</div>',
-    unsafe_allow_html=True
+
+with st.container(key="location_mode_panel"):
+    location_mode = st.radio(
+        "Location method",
+        ["Search Location", "Use My Location"],
+        horizontal=True,
+        label_visibility="collapsed"
 )
 
-location_mode = st.radio(
-    "Location method",
-    ["✏️ Search Location", "📍 Use My Location"],
-    horizontal=True,
-    label_visibility="collapsed"
-)
-
-if location_mode == "✏️ Search Location":
-    search_col, button_col = st.columns([6, 1.35])
-
-    with search_col:
-        location = st.text_input(
-            "Global search",
-            placeholder="Search any city, village, town, or place worldwide...",
-            label_visibility="collapsed"
-        )
-
-    with button_col:
-        search_weather = st.button("🌦️ Get Weather", use_container_width=True)
+if location_mode == "Search Location":
+    with st.container(key="search_location_panel"):
+        search_col, button_col = st.columns([6, 1.35])
+    
+        with search_col:
+            location = st.text_input(
+                "Global search",
+                placeholder="Search any city, village, town, or place worldwide...",
+                label_visibility="collapsed"
+            )
+    
+        with button_col:
+            search_weather = st.button("Get Weather", use_container_width=True)
 
     st.markdown('</div>', unsafe_allow_html=True)
 
@@ -1478,7 +1606,7 @@ if location_mode == "✏️ Search Location":
         if not location:
             st.warning("Please enter a location.")
         else:
-            with st.spinner("🌍 Finding location and live weather..."):
+            with st.spinner(chr(0x1F30D) + " Finding location and live weather..."):
                 weather, error = get_weather(location, state, country)
 
             if weather:
@@ -1497,7 +1625,7 @@ if location_mode == "✏️ Search Location":
 
 else:
     st.markdown(
-        '<div class="panel"><div class="panel-title">📍 Current Location</div>'
+        '<div class="panel"><div class="panel-title">Current Location</div>'
         '<div style="font-size:12px;color:rgba(255,255,255,.65);">Allow browser location access to get live weather for your current position.</div></div>',
         unsafe_allow_html=True
     )
@@ -1508,8 +1636,8 @@ else:
         latitude = float(current_location["latitude"])
         longitude = float(current_location["longitude"])
 
-        if st.button("🌦️ Get Weather Here"):
-            with st.spinner("📍 Getting live weather..."):
+        if st.button("Get Weather Here"):
+            with st.spinner("ÃƒÂ°Ã…Â¸Ã¢â‚¬Å“Ã‚Â Getting live weather..."):
                 weather, error = get_weather_by_coordinates(latitude, longitude)
 
             if weather:
@@ -1526,7 +1654,7 @@ else:
                 st.session_state.alerts = []
                 st.session_state.error = error
     else:
-        st.info("📍 Allow browser location access to use your current location.")
+        st.info("Allow browser location access to use your current location.")
 
 if st.session_state.weather:
     weather = st.session_state.weather
@@ -1540,180 +1668,274 @@ if st.session_state.weather:
 
     icon = get_weather_icon(weather["condition"])
 
-    st.markdown('<div class="section-heading">🌤️ Current Weather Details</div>', unsafe_allow_html=True)
-
-    st.markdown(
-        f"""
-        <div class="hero">
-            <div class="place">📍 {html.escape(location_text)}</div>
-            <div class="muted">Live weather information</div>
-            <div class="weather-row">
-                <div class="big-icon">{icon}</div>
-                <div>
-                    <div class="big-temp">{weather["temperature"]:.0f}°C</div>
-                    <div class="condition">{html.escape(weather["condition"].title())}</div>
-                    <div class="muted">Feels like {weather["feels_like"]:.0f}°C</div>
+    if page == "Overview":
+        st.markdown('<div class="section-heading">Current Weather Details</div>', unsafe_allow_html=True)
+    
+        st.markdown(
+            f"""
+            <div class="hero">
+                <div class="place">ðŸ“ {html.escape(location_text)}</div>
+                <div class="muted">Live weather information</div>
+                <div class="weather-row">
+                    <div class="big-icon">{icon}</div>
+                    <div>
+                        <div class="big-temp">{weather["temperature"]:.0f}°C</div>
+                        <div class="condition">{html.escape(weather["condition"].title())}</div>
+                        <div class="muted">Feels like {weather["feels_like"]:.0f}°C</div>
+                    </div>
                 </div>
             </div>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    metric_data = [
-        ("💧", "Humidity", f'{weather["humidity"]}%'),
-        ("💨", "Wind Speed", f'{weather["wind_speed"]} m/s'),
-        ("📊", "Pressure", f'{weather["pressure"]} hPa'),
-        ("🌡️", "Feels Like", f'{weather["feels_like"]:.1f}°C')
-    ]
-
-    metric_cols = st.columns(4)
-    for col, (mi, label, value) in zip(metric_cols, metric_data):
-        with col:
-            st.markdown(
-                f'<div class="panel metric">'
-                f'<div class="metric-icon">{mi}</div>'
-                f'<div class="metric-label">{label}</div>'
-                f'<div class="metric-value">{value}</div>'
-                f'</div>',
-                unsafe_allow_html=True
-            )
-
-    st.markdown('<div class="section-heading">📅 5-Day Forecast</div>', unsafe_allow_html=True)
-
-    forecast_items = forecast[:5]
-
-    if forecast_items:
-        cols = st.columns(len(forecast_items))
-        for i, item in enumerate(forecast_items):
-            with cols[i]:
-                st.markdown(
-                    f"""
-                    <div class="forecast-card">
-                        <div class="forecast-day">{datetime.fromisoformat(str(item["datetime"])).strftime("%a, %d %b • %I:%M %p") if "T" in str(item["datetime"]) else str(item["datetime"])}</div>
-                        <div class="forecast-icon">{get_weather_icon(item["condition"])}</div>
-                        <div class="forecast-temp">{item["temperature"]:.0f}°C</div>
-                        <div class="forecast-desc">{html.escape(item["condition"].title())}</div>
-                        <div class="forecast-desc">🌧️ {item["rain_probability"]*100:.0f}% rain</div>
-                    </div>
-                    """,
-                    unsafe_allow_html=True
-                )
-
-    st.markdown('<div class="panel-title" style="margin-top:34px;">📈 Forecast Trends</div>', unsafe_allow_html=True)
-    if forecast_items:
-        st.line_chart({
-            "Temperature (°C)": [x["temperature"] for x in forecast_items],
-            "Rain Probability (%)": [x["rain_probability"] * 100 for x in forecast_items]
-        })
-
-    st.markdown(
-        '<div class="alerts-panel"><div class="alerts-heading">🚨 Weather Alerts</div>',
-        unsafe_allow_html=True
-    )
-    if alerts:
-        for alert in alerts[:6]:
-            st.markdown(
-                f'<div class="alert-card"><div class="alert-title">{html.escape(alert["type"])}</div>'
-                f'<div class="alert-text">{html.escape(alert["message"])}</div></div>',
-                unsafe_allow_html=True
-            )
-    else:
-        st.markdown('<div class="alerts-empty">✅ No significant weather alerts detected.</div>', unsafe_allow_html=True)
-    st.markdown('</div>', unsafe_allow_html=True)
-
-    st.markdown('<div class="panel-title" style="margin-top:25px;">🤖 Ask WeatherGPT</div>', unsafe_allow_html=True)
-
-    st.markdown(
-        '<div class="ai-panel"><div style="font-size:13px;color:rgba(255,255,255,.70);">'
-        'Ask about weather, forecasts, climate, rainfall, or weather safety.</div></div>',
-        unsafe_allow_html=True
-    )
-
-    question = st.text_input(
-        "AI question",
-        placeholder="Ask anything about this weather...",
-        label_visibility="collapsed"
-    )
-
-    st.markdown('<div class="voice-title">🎙️ Voice Question</div>', unsafe_allow_html=True)
-
-    audio_input = st.audio_input(
-        "Voice question",
-        label_visibility="collapsed"
-    )
-
-    if audio_input:
-        with st.spinner("🎙️ Understanding your voice..."):
-            voice_text, voice_error = transcribe_audio(audio_input)
-
-        if voice_error:
-            st.error(f"Voice recognition error: {voice_error}")
-        elif voice_text:
-            question = voice_text
-            st.info(f"🎙️ You said: {voice_text}")
-
-    if st.button("✨ Ask WeatherGPT", use_container_width=True) and question:
-        with st.spinner("🤖 WeatherGPT is thinking..."):
-            detected_language_code = detect_response_language(question)
-            detected_language = get_language_name(detected_language_code)
-            question_category = classify_question(question)
-            answer = ask_weather_ai(
-                question,
-                weather,
-                forecast,
-                detected_language_code,
-                question_category,
-                st.session_state.conversation_history
-            )
-
-        st.session_state.conversation_history.append({"role":"user","content":question})
-        st.session_state.conversation_history.append({"role":"assistant","content":answer})
-
-        st.markdown(
-            f'<div class="chat-user"><div class="chat-label">YOU</div>{html.escape(question)}</div>'
-            f'<div class="chat-ai"><div class="chat-label">🤖 WEATHERGPT · {detected_language}</div>'
-            f'{html.escape(answer).replace(chr(10), "<br>")}</div>',
+            """,
             unsafe_allow_html=True
         )
-
-        try:
-            tts = gTTS(text=answer, lang=detected_language_code, slow=False)
-            audio_file = "weather_response.mp3"
-            tts.save(audio_file)
-            st.audio(audio_file, format="audio/mp3")
-        except Exception:
-            pass
-
-    with st.popover("🕘 History", use_container_width=True):
-        if st.session_state.conversation_history:
-            st.markdown("### 🕘 Conversation History")
-            for message in st.session_state.conversation_history:
-                if message["role"] == "user":
+    
+        metric_data = [
+            ("ðŸ’§", "Humidity", f'{weather["humidity"]}%'),
+            ("ðŸ’¨", "Wind Speed", f'{weather["wind_speed"]} m/s'),
+            ("ðŸ“Š", "Pressure", f'{weather["pressure"]} hPa'),
+            ("\U0001F321\uFE0F", "Feels Like", f'{weather["feels_like"]:.1f}\u00B0C'),
+        ]
+    
+        metric_cols = st.columns(4)
+        for col, (mi, label, value) in zip(metric_cols, metric_data):
+            with col:
+                st.markdown(
+                    f'<div class="panel metric">'
+                    f'<div class="metric-icon">{mi}</div>'
+                    f'<div class="metric-label">{label}</div>'
+                    f'<div class="metric-value">{value}</div>'
+                    f'</div>',
+                    unsafe_allow_html=True
+                )
+    
+    if page == "Forecast":
+        st.markdown('<div class="section-heading">5-Day Forecast</div>', unsafe_allow_html=True)
+    
+        forecast_items = forecast[:5]
+    
+        if forecast_items:
+            cols = st.columns(len(forecast_items))
+            for i, item in enumerate(forecast_items):
+                with cols[i]:
                     st.markdown(
-                        f'<div class="chat-user"><div class="chat-label">YOU</div>{html.escape(message["content"])}</div>',
+                        f"""
+                        <div class="forecast-card">
+                            <div class="forecast-day">{datetime.fromisoformat(str(item["datetime"])).strftime("%a, %d %b ÃƒÂ¢Ã¢â€šÂ¬Ã‚Â¢ %I:%M %p") if "T" in str(item["datetime"]) else str(item["datetime"])}</div>
+                            <div class="forecast-icon">{get_weather_icon(item["condition"])}</div>
+                            <div class="forecast-temp">{item["temperature"]:.0f}°C</div>
+                            <div class="forecast-desc">{html.escape(item["condition"].title())}</div>
+                            <div class="forecast-desc">ðŸŒ§ï¸ {item["rain_probability"]*100:.0f}% rain</div>
+                        </div>
+                        """,
                         unsafe_allow_html=True
                     )
-                else:
-                    st.markdown(
-                        f'<div class="chat-ai"><div class="chat-label">🤖 WEATHERGPT</div>{html.escape(message["content"]).replace(chr(10), "<br>")}</div>',
-                        unsafe_allow_html=True
-                    )
-            if st.button("🗑️ Clear Conversation", use_container_width=True):
-                st.session_state.conversation_history = []
-                st.rerun()
+    
+        st.markdown('<div class="panel-title" style="margin-top:34px;">Forecast Trends</div>', unsafe_allow_html=True)
+        if forecast_items:
+            st.line_chart({
+                "Temperature (°C)": [x["temperature"] for x in forecast_items],
+                "Rain Probability (%)": [x["rain_probability"] * 100 for x in forecast_items]
+            })
+    
+    if page == "Alerts & ML":
+        st.markdown(
+            '<div class="alerts-panel"><div class="alerts-heading">Weather Alerts</div>',
+            unsafe_allow_html=True
+        )
+        if alerts:
+            for alert in alerts[:6]:
+                st.markdown(
+                    f'<div class="alert-card"><div class="alert-title">{html.escape(alert["type"])}</div>'
+                    f'<div class="alert-text">{html.escape(alert["message"])}</div></div>',
+                    unsafe_allow_html=True
+                )
         else:
+            st.markdown('<div class="alerts-empty">No significant weather alerts detected.</div>', unsafe_allow_html=True)
+        st.markdown('</div>', unsafe_allow_html=True)
+
+        # Official IMD district warnings - separate from forecast alerts.
+        from src.alerts.imd_service import get_imd_warning_for_location
+
+        st.markdown("### Official IMD District Warnings")
+
+        imd_result = get_imd_warning_for_location(
+            weather.get("latitude"),
+            weather.get("longitude"),
+            weather.get("district") or weather.get("city", ""),
+            weather.get("country")
+        )
+
+        st.caption(
+            f"District: {imd_result.get('district') or 'Not resolved'} "
+            "| Source: India Meteorological Department"
+        )
+
+        if imd_result["status"] == "WARNING":
+            st.warning(f"IMD WARNING: {imd_result['warning']}")
+        elif imd_result["status"] == "NO WARNING":
+            st.success(
+                "IMD reports no warning for this district on "
+                f"{imd_result['forecast_date']}."
+            )
+        elif imd_result["status"] == "NOT APPLICABLE":
+            st.info(imd_result["warning"])
+        else:
+            st.info(
+                "IMD status: UNKNOWN. "
+                + imd_result["warning"]
+            )
+        st.markdown("### ML Predictions")
+
+        from src.ml.prediction_service import (
+            load_predictions,
+            get_city_prediction,
+            prediction_freshness,
+        )
+
+        ml_data, ml_error = load_predictions()
+
+        if ml_error:
+            st.warning(ml_error)
+        else:
+            searched_city = str(weather.get("city", "")).strip()
+            ml_prediction = get_city_prediction(ml_data, searched_city)
+
+            if ml_prediction:
+                ml_status, _ = prediction_freshness(ml_prediction)
+
+                if ml_status != "CURRENT":
+                    st.warning("ML prediction is outdated or unavailable.")
+                else:
+                    st.caption(
+                        f"Model estimates for {searched_city} ? Not an official forecast"
+                    )
+
+                    temp_col, rain_col = st.columns(2)
+
+                    with temp_col:
+                        st.metric(
+                            "Predicted temperature",
+                            f'{float(ml_prediction["predicted_temperature_c"]):.1f} ?C',
+                        )
+
+                    with rain_col:
+                        st.metric(
+                            "Predicted precipitation",
+                            f'{float(ml_prediction["predicted_precipitation_mm"]):.2f} mm',
+                        )
+            else:
+                st.info(
+                    f"ML predictions are not available for {searched_city}. "
+                    "This location is not included in the 50 trained cities."
+                )
+
+    
+    if page == "AI Assistant":
+        st.markdown('<div class="panel-title" style="margin-top:25px;">Ask WeatherGPT</div>', unsafe_allow_html=True)
+    
+        st.markdown(
+            '<div class="ai-panel"><div style="font-size:13px;color:rgba(255,255,255,.70);">'
+            'Ask about weather, forecasts, climate, rainfall, or weather safety.</div></div>',
+            unsafe_allow_html=True
+        )
+    
+        question = st.text_input(
+            "AI question",
+            placeholder="Ask anything about this weather...",
+            label_visibility="collapsed"
+        )
+    
+        st.markdown('<div class="voice-title">ðŸŽ™ï¸ Voice Question</div>', unsafe_allow_html=True)
+    
+        audio_input = st.audio_input(
+            "Voice question",
+            label_visibility="collapsed"
+        )
+    
+        if audio_input:
+            with st.spinner("ÃƒÂ°Ã…Â¸Ã…Â½Ã¢â€žÂ¢ÃƒÂ¯Ã‚Â¸Ã‚Â Understanding your voice..."):
+                voice_text, voice_error = transcribe_audio(audio_input)
+    
+            if voice_error:
+                st.error(f"Voice recognition error: {voice_error}")
+            elif voice_text:
+                question = voice_text
+                st.info(f"{chr(0x1F399)}{chr(0xFE0F)} You said: {voice_text}")
+    
+        if st.button("âœ¨ Ask WeatherGPT", use_container_width=True) and question:
+            with st.spinner(chr(0x1F916) + " WeatherGPT is thinking..."):
+                detected_language_code = detect_response_language(question)
+                detected_language = get_language_name(detected_language_code)
+                question_category = classify_question(question)
+                answer = ask_weather_ai(
+                    question,
+                    weather,
+                    forecast,
+                    detected_language_code,
+                    question_category,
+                    st.session_state.conversation_history
+                )
+    
+            st.session_state.conversation_history.append({"role":"user","content":question})
+            st.session_state.conversation_history.append({"role":"assistant","content":answer})
+    
             st.markdown(
-                '<div class="history-empty">🕘 No conversation history yet.</div>',
+                f'<div class="chat-user"><div class="chat-label">YOU</div>{html.escape(question)}</div>'
+                f'<div class="chat-ai"><div class="chat-label">ðŸ¤– WEATHERGPT · {detected_language}</div>' 
+                f'{html.escape(answer).replace(chr(10), "<br>")}</div>',
                 unsafe_allow_html=True
             )
-
-    st.markdown('<div class="footer">🌦️ WeatherGPT · Global Weather Intelligence · Powered by AI</div>', unsafe_allow_html=True)
-
+    
+            try:
+                tts = gTTS(text=answer, lang=detected_language_code, slow=False)
+                audio_file = "weather_response.mp3"
+                tts.save(audio_file)
+                st.audio(audio_file, format="audio/mp3")
+            except Exception:
+                pass
+    
+        with st.popover("ðŸ•˜ History", use_container_width=True):
+            if st.session_state.conversation_history:
+                st.markdown("### ðŸ•˜ Conversation History")
+                for message in st.session_state.conversation_history:
+                    if message["role"] == "user":
+                        st.markdown(
+                            f'<div class="chat-user"><div class="chat-label">YOU</div>{html.escape(message["content"])}</div>',
+                            unsafe_allow_html=True
+                        )
+                    else:
+                        st.markdown(
+                            f'<div class="chat-ai"><div class="chat-label">ðŸ¤– WEATHERGPT</div>{html.escape(message["content"]).replace(chr(10), "<br>")}</div>',
+                            unsafe_allow_html=True
+                        )
+                if st.button("ÃƒÂ°Ã…Â¸Ã¢â‚¬â€Ã¢â‚¬ËœÃƒÂ¯Ã‚Â¸Ã‚Â Clear Conversation", use_container_width=True):
+                    st.session_state.conversation_history = []
+                    st.rerun()
+            else:
+                st.markdown(
+                    '<div class="history-empty">ÃƒÂ°Ã…Â¸Ã¢â‚¬Â¢Ã‹Å“ No conversation history yet.</div>',
+                    unsafe_allow_html=True
+                )
+    
+    st.markdown(
+        "<div>\U0001F327\uFE0F WeatherGPT \u00B7 Global Weather Intelligence \u00B7 Powered by AI</div>",
+        unsafe_allow_html=True
+    )
 
 elif st.session_state.error:
 
     st.error(
-        f"❌ Weather API error: "
+        f"ÃƒÂ¢Ã‚ÂÃ…â€™ Weather API error: "
         f"{st.session_state.error}"
     )
+
+
+
+
+
+
+
+
+
+
+

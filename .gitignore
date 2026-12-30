@@ -11,3 +11,15 @@ __pycache__/
 Thumbs.db
 *.tmp
 *.temp
+
+# WeatherGPT local files and backups
+backups/
+*_backup*.py
+*_before_*.py
+*.zip
+*.zip.*
+data/processed/ml/.last_auto_refresh_attempt
+.env.*
+!.env.example
+
+imd_completion_bundle/

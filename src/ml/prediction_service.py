@@ -1,6 +1,7 @@
-﻿import json
+import json
 import unicodedata
-from datetime import date
+from datetime import date, datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 
@@ -66,7 +67,7 @@ def prediction_freshness(prediction):
     except (TypeError, ValueError):
         return "INVALID", "Prediction date is missing or invalid."
 
-    today = date.today()
+    today = datetime.now(ZoneInfo("Asia/Kolkata")).date()
 
     if target_date < today:
         return "STALE", f"Prediction is outdated. Target date: {target_date}."
@@ -75,3 +76,19 @@ def prediction_freshness(prediction):
         return "FUTURE", f"Prediction is for {target_date}."
 
     return "CURRENT", f"Prediction is for today, {target_date}."
+
+
+def predict_city_now(city):
+    """Fetch recent weather for one trained city and predict from it."""
+    from src.ml.live_weather_collector import INPUT_FILE, fetch_city
+    from src.ml.weather_predictor import load_models, predict_city_weather
+
+    with INPUT_FILE.open("r", encoding="utf-8") as file:
+        records = json.load(file)
+
+    wanted = normalize_city_name(city)
+    record = next(
+        r for r in records
+        if normalize_city_name(r["location"]["city_name"]) == wanted
+    )
+    return predict_city_weather(fetch_city(record), *load_models())

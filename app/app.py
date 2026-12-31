@@ -382,32 +382,15 @@ page = "Overview"
 spatial_ui.render(st.session_state.weather, page)
 if st.session_state.weather:
     st.markdown('<nav class="topnav"><a href="#overview" target="_self">Overview</a><a href="#forecast" target="_self">Forecast</a><a href="#alerts" target="_self">Alerts &amp; ML</a><a href="#assistant" target="_self">AI Assistant</a></nav>', unsafe_allow_html=True)
-from src.ml.auto_refresh import ensure_fresh_predictions
 
-with st.spinner("Checking daily ML predictions..."):
-    refresh_status, refresh_message = ensure_fresh_predictions() if st.session_state.weather else ("OK", "")
-
-if refresh_status == "UPDATED":
-    st.success(refresh_message)
-elif refresh_status == "RUNNING":
-    st.info("ML predictions are currently being updated. Previous results may still be displayed.")
-elif refresh_status == "FAILED":
-    st.warning("ML refresh failed. The previous prediction data has been preserved.")
-elif refresh_status == "STALE":
-    st.info("Today's refresh was already attempted. The latest available predictions will be shown.")
 from src.alerts.imd_auto_refresh import ensure_fresh_imd_data
 
 with st.spinner("Checking official IMD district warnings..."):
     imd_refresh_status, imd_refresh_message = ensure_fresh_imd_data() if st.session_state.weather else ("OK", "")
 
-if imd_refresh_status == "UPDATED":
-    st.success(imd_refresh_message)
-elif imd_refresh_status == "FAILED":
-    st.warning(imd_refresh_message)
-elif imd_refresh_status == "RUNNING":
-    st.info(imd_refresh_message)
-elif imd_refresh_status == "STALE":
-    st.info(imd_refresh_message)
+if imd_refresh_status == "FAILED":
+    print(imd_refresh_message)  # log only; the warnings panel reports outdated data
+
 now = datetime.now().strftime("%a, %d %b %Y  |  %I:%M %p")
 st.markdown(f'<div class="time-pill">{now}</div>', unsafe_allow_html=True)
 
@@ -597,6 +580,7 @@ if st.session_state.weather:
             load_predictions,
             get_city_prediction,
             prediction_freshness,
+            predict_city_now,
         )
 
         ml_data, ml_error = load_predictions()
@@ -611,7 +595,15 @@ if st.session_state.weather:
                 ml_status, _ = prediction_freshness(ml_prediction)
 
                 if ml_status != "CURRENT":
-                    st.warning("ML prediction is outdated or unavailable.")
+                    try:
+                        with st.spinner("Calculating today's prediction..."):
+                            ml_prediction = st.cache_data(ttl=3600, show_spinner=False)(predict_city_now)(searched_city)
+                        ml_status, _ = prediction_freshness(ml_prediction)
+                    except Exception as exc:
+                        print(f"ML prediction failed for {searched_city}: {exc}")
+
+                if ml_status != "CURRENT":
+                    st.warning("Live weather data for the model is unavailable right now. Please try again later.")
                 else:
                     st.caption(
                         f"Model estimates for {searched_city}. Not an official forecast"

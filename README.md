@@ -4,6 +4,22 @@ An AI weather assistant with live conditions, forecasts, official warnings, mach
 
 **Live app:** https://weathergpt-sudhiksha.streamlit.app/
 
+![WeatherGPT demo](docs/demo.gif)
+
+[Watch the full walkthrough](docs/demo.mp4)
+
+## Screenshots
+
+| Welcome | Live overview |
+|---|---|
+| ![Welcome screen](docs/entry.png) | ![Overview](docs/overview.png) |
+| **UV index and air quality** | **Forecast** |
+| ![UV and air quality](docs/air_quality.png) | ![Forecast chart](docs/forecast.png) |
+| **Alerts and IMD warnings** | **ML prediction** |
+| ![Alerts](docs/alerts.png) | ![ML prediction](docs/ml.png) |
+| **AI Assistant** | **Voice question in Telugu** |
+| ![AI assistant](docs/assistant.png) | ![Voice question](docs/voice.png) |
+
 ## Features
 
 - **Search or locate:** find a city or village, or use your current location.
@@ -12,6 +28,54 @@ An AI weather assistant with live conditions, forecasts, official warnings, mach
 - **Alerts & ML:** forecast-based alerts, India Meteorological Department (IMD) district warnings, and temperature and rainfall predictions.
 - **AI Assistant:** typed or voice questions, spoken answers, and multiple languages including English, Hindi and Telugu.
 - **Weather-reactive visuals:** rain, snow, storm, heat, night and cloud scenes built with Three.js.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[City or current location] --> B[OpenWeather: current and forecast]
+  B --> C[Dashboard and rule-based alerts]
+  A --> D[IMD district warnings]
+  E[Open-Meteo recent daily data] --> F[ML models]
+  B --> G[AI assistant on Groq]
+  D --> C
+  F --> C
+```
+
+### Forecast
+
+OpenWeather data in 3-hour steps, shown as the next 24 hours (times in UTC), with temperature and rain-chance charts and expandable daily cards.
+
+### Forecast-based alerts
+
+These are rules applied to the forecast, separate from official warnings:
+
+| Alert | Trigger |
+|---|---|
+| Heavy rain | rain probability of 70% or more |
+| High temperature | 40°C or higher |
+| Strong wind | 15 m/s or higher |
+| Thunderstorm, snow | present in the forecast conditions |
+
+### IMD district warnings
+
+- Warnings come from the India Meteorological Department's GeoServer, with five days per district.
+- The app matches your location to a district.
+- Out-of-date data is rejected rather than shown as current.
+- Indian locations only. "No warning" is IMD's report for that day, not a guarantee of safe weather.
+
+### Machine learning
+
+| | |
+|---|---|
+| Task | Next-day temperature and rainfall |
+| Temperature model | Linear Regression |
+| Rainfall model | Random Forest Regressor |
+| Training data in this repo | 91,300 daily rows for 50 cities, 2021 to 2025 |
+| Inputs | 80 features: current weather, 1, 2, 3 and 7 day lags, 3 and 7 day averages, season and location |
+| Live inputs | Recent daily data from Open-Meteo |
+
+The models were trained on 50 cities. Other Indian locations get a clearly labelled experimental estimate, whose accuracy has not been tested. Negative rainfall predictions are set to zero. This repository does not yet include the training script or evaluation metrics.
 
 ## Tech stack
 

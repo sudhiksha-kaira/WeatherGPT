@@ -75,7 +75,38 @@ These are rules applied to the forecast, separate from official warnings:
 | Inputs | 80 features: current weather, 1, 2, 3 and 7 day lags, 3 and 7 day averages, season and location |
 | Live inputs | Recent daily data from Open-Meteo |
 
-The models were trained on 50 cities. Other Indian locations get a clearly labelled experimental estimate, whose accuracy has not been tested. Negative rainfall predictions are set to zero. This repository does not yet include the training script or evaluation metrics.
+The models were trained on 50 cities. Other Indian locations get a clearly labelled experimental estimate, whose accuracy has not been tested. Negative rainfall predictions are set to zero.
+
+#### Training and evaluation
+
+Data is split by time, so the models are always scored on later dates than they learned from: training 2021 to 2023, validation 2024, test 2025. Linear Regression, Decision Tree, Random Forest and Gradient Boosting were compared with a persistence baseline ("tomorrow equals today").
+
+Test results (2025, 18,250 rows):
+
+| Target | Model | MAE | RMSE | R² |
+|---|---|---|---|---|
+| Temperature (°C) | **Linear Regression** | 0.61 | 0.83 | 0.977 |
+| Temperature (°C) | Persistence baseline | 0.65 | 0.89 | 0.973 |
+| Rainfall (mm) | **Random Forest** | 3.29 | 8.51 | 0.346 |
+| Rainfall (mm) | Gradient Boosting | 3.02 | 8.88 | 0.289 |
+| Rainfall (mm) | Persistence baseline | 3.60 | 10.76 | -0.045 |
+
+Temperature improves only modestly on the baseline. Rainfall is much harder to predict: Random Forest has the lower RMSE and higher R², while Gradient Boosting has the lower MAE.
+
+Full results are in [`reports/ml`](reports/ml). To reproduce them:
+
+```bash
+python src/analytics/prepare_ml_dataset.py
+python src/analytics/split_ml_dataset.py
+python src/analytics/train_weather_models.py
+python src/analytics/test_weather_models.py
+```
+
+Training overwrites the saved models.
+
+![Monthly weather trends](reports/eda/monthly_weather_trends.png)
+
+The ML and IMD components were first developed in [Weather-GPT-ML](https://github.com/sudhiksha-kaira/Weather-GPT-ML).
 
 ## Tech stack
 
@@ -104,6 +135,8 @@ app/          Streamlit app (app.py) and visual design (spatial_ui.py)
 utils/        Weather API, AI answers, alerts, voice and question classification
 src/alerts/   IMD warning collection and refresh
 src/ml/       Live data collection and prediction
+src/analytics/  Dataset preparation, training and evaluation
+reports/      Model results and data analysis plots
 rag/          Small weather knowledge base used by the assistant
 models/       Trained scikit-learn models
 data/         Village lookup, IMD warnings, predictions and historical weather

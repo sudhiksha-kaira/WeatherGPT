@@ -62,7 +62,7 @@ html,[data-testid="stMain"]{scroll-behavior:smooth}
 .brand,.time-pill{display:none!important}
 .block-container{max-width:100%!important;padding:74px 6vw 0!important}
 [class*="st-key-sec_"]{min-height:0;padding:24px 0;justify-content:flex-start}
-.st-key-sec_overview{padding-top:0}[data-testid="stMain"] [data-testid="stVerticalBlock"]{gap:.7rem}.st-key-sec_overview h2{display:none}
+.st-key-sec_overview{padding-top:0}[data-testid="stMain"] [data-testid="stVerticalBlock"]{gap:.7rem}.st-key-sec_overview [data-testid="stHeading"]{height:0;overflow:hidden;visibility:hidden;margin:0}.st-key-sec_overview [data-testid="stHeading"] h2{scroll-margin-top:100vh;padding:0}
 .st-key-search_location_panel{padding:8px}
 .cine{min-height:0;gap:10px}.cine h1{font-size:min(7vw,15vh);padding:0}.cine p{margin:0}
 .deg{font-size:min(16vw,28vh)}.wind{font-size:15px}

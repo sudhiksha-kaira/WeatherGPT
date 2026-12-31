@@ -23,3 +23,5 @@ data/processed/ml/.last_auto_refresh_attempt
 !.env.example
 
 imd_completion_bundle/
+
+data/processed/imd/.last_auto_refresh_attempt

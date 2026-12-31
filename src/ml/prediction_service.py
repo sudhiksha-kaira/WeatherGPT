@@ -78,8 +78,8 @@ def prediction_freshness(prediction):
     return "CURRENT", f"Prediction is for today, {target_date}."
 
 
-def predict_city_now(city):
-    """Fetch recent weather for one trained city and predict from it."""
+def predict_city_now(city, latitude=None, longitude=None):
+    """Predict from recent weather. Cities outside the training set need coordinates."""
     from src.ml.live_weather_collector import INPUT_FILE, fetch_city
     from src.ml.weather_predictor import load_models, predict_city_weather
 
@@ -88,7 +88,15 @@ def predict_city_now(city):
 
     wanted = normalize_city_name(city)
     record = next(
-        r for r in records
-        if normalize_city_name(r["location"]["city_name"]) == wanted
+        (r for r in records
+         if normalize_city_name(r["location"]["city_name"]) == wanted),
+        None,
     )
+    if record is None:
+        # The models ignore an unknown name and rely on weather and coordinates.
+        record = {"location": {
+            "city_name": city, "state_name": "Unknown", "country": "India",
+            "latitude": float(latitude), "longitude": float(longitude),
+            "timezone": "Asia/Kolkata",
+        }}
     return predict_city_weather(fetch_city(record), *load_models())

@@ -591,13 +591,17 @@ if st.session_state.weather:
             searched_city = str(weather.get("city", "")).strip()
             ml_prediction = get_city_prediction(ml_data, searched_city)
 
-            if ml_prediction:
-                ml_status, _ = prediction_freshness(ml_prediction)
+            estimated = not ml_prediction
+            in_india = str(weather.get("country", "")).strip().upper() in ("IN", "INDIA")
+
+            if ml_prediction or in_india:
+                ml_status, _ = prediction_freshness(ml_prediction or {})
 
                 if ml_status != "CURRENT":
                     try:
                         with st.spinner("Calculating today's prediction..."):
-                            ml_prediction = st.cache_data(ttl=3600, show_spinner=False)(predict_city_now)(searched_city)
+                            ml_prediction = st.cache_data(ttl=3600, show_spinner=False)(predict_city_now)(
+                                searched_city, weather.get("latitude"), weather.get("longitude"))
                         ml_status, _ = prediction_freshness(ml_prediction)
                     except Exception as exc:
                         print(f"ML prediction failed for {searched_city}: {exc}")
@@ -605,9 +609,13 @@ if st.session_state.weather:
                 if ml_status != "CURRENT":
                     st.warning("Live weather data for the model is unavailable right now. Please try again later.")
                 else:
-                    st.caption(
-                        f"Model estimates for {searched_city}. Not an official forecast"
-                    )
+                    if estimated:
+                        st.caption(
+                            f"Experimental estimate for {searched_city}: the models were not trained "
+                            "on this location, so it may be less accurate. Not an official forecast"
+                        )
+                    else:
+                        st.caption(f"Model estimates for {searched_city}. Not an official forecast")
 
                     temp_col, rain_col = st.columns(2)
 
@@ -625,7 +633,7 @@ if st.session_state.weather:
             else:
                 st.info(
                     f"ML predictions are not available for {searched_city}. "
-                    "This location is not included in the 50 trained cities."
+                    "Estimates cover locations in India only."
                 )
 
     

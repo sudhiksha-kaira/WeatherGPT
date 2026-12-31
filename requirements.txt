@@ -1,7 +1,12 @@
-﻿streamlit
+streamlit>=1.50
 requests
 python-dotenv
 groq
 gTTS
 rapidfuzz
-streamlit-geolocation
+streamlit-js-eval
+numpy
+pandas
+scikit-learn==1.9.1
+joblib
+tomlkit

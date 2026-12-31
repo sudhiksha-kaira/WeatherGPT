@@ -230,7 +230,10 @@ IMPORTANT RULES:
    practical safety advice based on the available
    weather information and retrieved knowledge.
 
-10. Keep answers clear and easy to understand.
+10. Give a short, direct answer in 1 to 3 sentences.
+    Start with the answer itself, add only the numbers that support it,
+    and at most one practical tip. Do not give a full weather report
+    unless the user asks for details. Use plain text with no markdown.
 
 11. Use numbers and units when useful.
 

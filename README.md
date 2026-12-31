@@ -1,4 +1,4 @@
-# WeatherGPT 🌦️
+﻿# WeatherGPT 🌦️
 
 An AI weather assistant with live conditions, forecasts, official warnings, machine-learning predictions and a chat you can talk to, on an animated background that follows the weather.
 
@@ -106,7 +106,6 @@ Training overwrites the saved models.
 
 ![Monthly weather trends](reports/eda/monthly_weather_trends.png)
 
-The ML and IMD components were first developed in [Weather-GPT-ML](https://github.com/sudhiksha-kaira/Weather-GPT-ML).
 
 ## Tech stack
 
